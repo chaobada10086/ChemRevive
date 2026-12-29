@@ -6,7 +6,7 @@ from pathlib import Path
 import pythoncom
 import win32com.client
 from PySide6.QtCore import Qt, QThread, Signal, QPropertyAnimation, QSize
-from PySide6.QtWidgets import (QApplication,QWidget,QLabel,QPushButton,QVBoxLayout,QHBoxLayout,
+from PySide6.QtWidgets import (QApplication,QDialog,QWidget,QLabel,QPushButton,QVBoxLayout,QHBoxLayout,
     QTableWidget,QTableWidgetItem,QHeaderView,QAbstractItemView,QCheckBox,QProgressBar,
     QFileDialog,QMessageBox,QComboBox,QStackedWidget,QGraphicsOpacityEffect)
 from PySide6.QtGui import QIcon,QPixmap,QPainter
@@ -130,7 +130,7 @@ class Window(QWidget):
     def __init__(self):
         super().__init__()
         self.paths,self.busy,self.locations = [],False,[]
-        self.setWindowTitle('ChemRevive 1.2.1  ·  化图复生')
+        self.setWindowTitle('ChemRevive 1.2.2  ·  化图复生')
         self.setWindowIcon(icon('logo'))
         self.resize(786,572)
         self.setMinimumSize(750,540)
@@ -171,6 +171,7 @@ class Window(QWidget):
         title.addWidget(QLabel('<span style="color:#60738A;font-size:13px">Word / PPT 化学结构图 OLE 无损修复工具</span>'))
         top.addLayout(title)
         top.addStretch()
+        button(top,'关于',self.show_about)
         self.clear = button(top,'清空',self.reset)
         self.add = button(top,'＋ 添加文件',self.choose)
         self.stack = QStackedWidget()
@@ -256,6 +257,42 @@ class Window(QWidget):
         self.repair = button(bottom,'一键修复并导出',lambda:self.start('repair'))
         self.repair.setObjectName('primary')
         self.reset()
+
+    def show_about(self):
+        dialog = QDialog(self)
+        dialog.setWindowTitle('关于 ChemRevive')
+        layout = QVBoxLayout(dialog)
+        layout.setContentsMargins(26, 22, 26, 22)
+        layout.setSpacing(14)
+        heading = QHBoxLayout()
+        logo = QLabel()
+        logo.setPixmap(self.windowIcon().pixmap(48, 48))
+        heading.addWidget(logo)
+        heading.addWidget(QLabel('<b style="font-size:21px">ChemRevive</b>　1.2.2<br>化图复生 · Word / PPT 化学结构图修复'))
+        heading.addStretch()
+        layout.addLayout(heading)
+
+        def link(text, path):
+            return f'<a style="color:#087D7C" href="https://github.com/chaobada10086{path}">{text}</a>'
+
+        author = QLabel('作者　' + link('chaobada (@chaobada10086)', '') +
+                        '　 · 　' + link('项目源码', '/ChemRevive') + '　 · 　GPLv3')
+        author.setOpenExternalLinks(True)
+        layout.addWidget(author)
+        feature = QLabel('<b style="font-size:16px;color:#087D7C">MoleculeStudio</b><br>'
+                         '想重新绘制文献里的分子？用我开发的 MoleculeStudio，'
+                         '可以把结构图识别为可编辑的原子和化学键，再切换到三维视图调整键长和键角。'
+                         '<br><br>' + link('了解并下载 MoleculeStudio ↗', '/MoleculeStudio'))
+        feature.setStyleSheet('background:#EFF9F8;border-radius:10px;padding:16px')
+        feature.setWordWrap(True)
+        feature.setFixedWidth(410)
+        feature.setOpenExternalLinks(True)
+        layout.addWidget(feature)
+        close = QPushButton('关闭')
+        close.setDefault(True)
+        close.clicked.connect(dialog.accept)
+        layout.addWidget(close, alignment=Qt.AlignRight)
+        dialog.exec()
 
     def reset(self):
         self.paths,self.out = [],None
@@ -421,8 +458,3 @@ if __name__=='__main__':
     window.show()
     window.include(sys.argv[1:])
     sys.exit(app.exec())
-
-
-
-
-
