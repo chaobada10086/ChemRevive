@@ -1,6 +1,6 @@
 # ChemRevive 化图复生
 
-适用于 Windows x64。从 [GitHub Releases](https://github.com/chaobada10086/ChemRevive/releases/latest) 下载并运行 ChemRevive-1.2.2.exe。扫描、修复、导出 CDX 和离线转换 CDXML 都无需安装 Python、Office 或 ChemDraw。在 Office 中双击编辑仍需要注册了相应 OLE 类的 ChemDraw。
+适用于 Windows x64。[下载 1.2.2 源码](https://github.com/chaobada10086/ChemRevive/archive/refs/tags/v1.2.2.zip)，解压后按下方[源码与构建](#源码与构建)步骤生成单文件程序 ChemRevive-1.2.2.exe。扫描、修复、导出 CDX 和离线转换 CDXML 都无需安装 Python、Office 或 ChemDraw。在 Office 中双击编辑仍需要注册了相应 OLE 类的 ChemDraw。
 
 ## 关于
 
