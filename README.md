@@ -1,14 +1,20 @@
 # ChemRevive 化图复生
 
-适用于 Windows x64。[下载 1.2.2 源码](https://github.com/chaobada10086/ChemRevive/archive/refs/tags/v1.2.2.zip)，解压后按下方[源码与构建](#源码与构建)步骤生成单文件程序 ChemRevive-1.2.2.exe。扫描、修复、导出 CDX 和离线转换 CDXML 都无需安装 Python、Office 或 ChemDraw。在 Office 中双击编辑仍需要注册了相应 OLE 类的 ChemDraw。
+适用于 Windows x64。[下载 1.2.3 源码](https://github.com/chaobada10086/ChemRevive/archive/refs/tags/v1.2.3.zip)，解压后按下方[源码与构建](#源码与构建)步骤生成单文件程序 ChemRevive-1.2.3.exe。扫描、修复、导出 CDX 和离线转换 CDXML 都无需安装 Python、Office 或 ChemDraw。在 Office 中双击编辑仍需要注册了相应 OLE 类的 ChemDraw。
 
 ## 关于
 
-点击主窗口右上角的「关于」可以查看作者 [chaobada](https://github.com/chaobada10086) 和项目链接。需要重新绘制结构时，也可以试试我的 [MoleculeStudio](https://github.com/chaobada10086/MoleculeStudio)，将文献中的结构图识别为可编辑的原子与化学键，并在三维视图中调整分子几何结构。
+点击主窗口右上角的「关于」可以查看作者 [chaobada](https://github.com/chaobada10086) 和项目链接。
+
+**[MoleculeStudio](https://github.com/chaobada10086/MoleculeStudio) · 为 AI 时代而生的有机化学绘图工具**
+
+接入你的 AI 服务，一句话就能让助手画出分子、标上名称。文献里的结构图也能变成可编辑的原子和化学键，复杂分子不必从头画。
+
+**下载 MoleculeStudio**　[点击前往微软商店下载安装](https://apps.microsoft.com/detail/9nc68npqh23x) · [GitHub 下载](https://github.com/chaobada10086/MoleculeStudio/releases/latest)
 
 ## Word 双击助手
 
-如果已修复的图片双击只能选中，请打开 ChemRevive 1.2.2 并保持运行，可以最小化。打开可信的可编辑 .docx，确认“Word 双击助手”勾选并显示已连接，再双击 ChemDraw 图。已经修好的文件可以直接使用，无需重新导出。请只运行一个助手实例。
+如果已修复的图片双击只能选中，请打开 ChemRevive 1.2.3 并保持运行，可以最小化。打开可信的可编辑 .docx，确认“Word 双击助手”勾选并显示已连接，再双击 ChemDraw 图。已经修好的文件可以直接使用，无需重新导出。请只运行一个助手实例。
 
 word_edit.py 通过 Word 的 WindowBeforeDoubleClick 事件接收双击，匹配普通和 x64 版 ChemDraw.Document.6.0 行内嵌入对象，交由 Word 的 OLEFormat.DoVerb(0) 打开嵌入编辑器。仅在开启期间作用于同一会话中已连接的 Word 文档，包括没有拖进本工具的文档。取消勾选或退出即断开。不写入宏，不修改注册表。检测到 ChemDraw 时默认开启。
 
@@ -29,13 +35,13 @@ word_edit.py 通过 Word 的 WindowBeforeDoubleClick 事件接收双击，匹配
 python -m pip install -r requirements.txt
 python selftest.py
 python app.py
-python -m PyInstaller --noconfirm --onefile --windowed --name ChemRevive-1.2.2 --hidden-import win32com.server.policy --hidden-import win32com.server.util --hidden-import win32com.server.dispatcher --icon logo.ico --add-data "pycdxml/cdxml_converter/*.yml:pycdxml/cdxml_converter" --add-data "pycdxml/LICENSE.txt:pycdxml" app.py
+python -m PyInstaller --noconfirm --onefile --windowed --name ChemRevive-1.2.3 --hidden-import win32com.server.policy --hidden-import win32com.server.util --hidden-import win32com.server.dispatcher --icon logo.ico --add-data "pycdxml/cdxml_converter/*.yml:pycdxml/cdxml_converter" --add-data "pycdxml/LICENSE.txt:pycdxml" app.py
 ```
 
 - app.py 负责 PySide6 界面、QThread 批处理、源文件导出及 ChemDraw COM 调用。
 - storage.py 解析 EMF+、CDIF 和 CDX，通过 ole32 的 IStorage、IStream 操作复合文件。
 - office.py 扫描关系、修复 Word 和 PPT 标记，并回读临时副本后发布。
-- offline.py 使用随源码提供的 PyCDXML 转换模块。可用 ChemRevive-1.2.2.exe --offline-cdxml 文件.cdx 将一个或多个空格分隔的 CDX 文件转换到各自所在目录，目标文件需不存在。
+- offline.py 使用随源码提供的 PyCDXML 转换模块。可用 ChemRevive-1.2.3.exe --offline-cdxml 文件.cdx 将一个或多个空格分隔的 CDX 文件转换到各自所在目录，目标文件需不存在。
 - selftest.py 使用合成记录和最小 ZIP 样本检查边界、CLSID、流和两类修复。无需安装 Office。
 - requirements.txt、build.cmd 和 logo.ico 分别为依赖、打包脚本和应用图标。
 

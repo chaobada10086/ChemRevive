@@ -5,11 +5,11 @@ import winreg
 from pathlib import Path
 import pythoncom
 import win32com.client
-from PySide6.QtCore import Qt, QThread, Signal, QPropertyAnimation, QSize
+from PySide6.QtCore import Qt, QThread, Signal, QPropertyAnimation, QSize, QUrl
 from PySide6.QtWidgets import (QApplication,QDialog,QWidget,QLabel,QPushButton,QVBoxLayout,QHBoxLayout,
     QTableWidget,QTableWidgetItem,QHeaderView,QAbstractItemView,QCheckBox,QProgressBar,
     QFileDialog,QMessageBox,QComboBox,QStackedWidget,QGraphicsOpacityEffect)
-from PySide6.QtGui import QIcon,QPixmap,QPainter
+from PySide6.QtGui import QIcon,QPixmap,QPainter,QDesktopServices
 from PySide6.QtSvg import QSvgRenderer
 from office import Package, states
 from offline import offline
@@ -130,7 +130,7 @@ class Window(QWidget):
     def __init__(self):
         super().__init__()
         self.paths,self.busy,self.locations = [],False,[]
-        self.setWindowTitle('ChemRevive 1.2.2  ·  化图复生')
+        self.setWindowTitle('ChemRevive 1.2.3  ·  化图复生')
         self.setWindowIcon(icon('logo'))
         self.resize(786,572)
         self.setMinimumSize(750,540)
@@ -268,7 +268,7 @@ class Window(QWidget):
         logo = QLabel()
         logo.setPixmap(self.windowIcon().pixmap(48, 48))
         heading.addWidget(logo)
-        heading.addWidget(QLabel('<b style="font-size:21px">ChemRevive</b>　1.2.2<br>化图复生 · Word / PPT 化学结构图修复'))
+        heading.addWidget(QLabel('<b style="font-size:21px">ChemRevive</b>　1.2.3<br>化图复生 · Word / PPT 化学结构图修复'))
         heading.addStretch()
         layout.addLayout(heading)
 
@@ -280,14 +280,32 @@ class Window(QWidget):
         author.setOpenExternalLinks(True)
         layout.addWidget(author)
         feature = QLabel('<b style="font-size:16px;color:#087D7C">MoleculeStudio</b><br>'
-                         '想重新绘制文献里的分子？用我开发的 MoleculeStudio，'
-                         '可以把结构图识别为可编辑的原子和化学键，再切换到三维视图调整键长和键角。'
-                         '<br><br>' + link('了解并下载 MoleculeStudio ↗', '/MoleculeStudio'))
+                         '<b>为 AI 时代而生的有机化学绘图工具</b><br><br>'
+                         '接入你的 AI 服务，一句话就能让助手画出分子、标上名称。'
+                         '文献里的结构图也能变成可编辑的原子和化学键，复杂分子不必从头画。')
         feature.setStyleSheet('background:#EFF9F8;border-radius:10px;padding:16px')
         feature.setWordWrap(True)
-        feature.setFixedWidth(410)
-        feature.setOpenExternalLinks(True)
+        feature.setMinimumWidth(450)
         layout.addWidget(feature)
+
+        store_url = 'https://apps.microsoft.com/detail/9nc68npqh23x'
+        store = QPushButton('点击前往微软商店下载 MoleculeStudio ↗')
+        store.setObjectName('primary')
+        store.setToolTip(store_url)
+        store.setAutoDefault(False)
+
+        def open_store():
+            if not QDesktopServices.openUrl(QUrl(store_url)):
+                QMessageBox.information(dialog, '打开微软商店', '请复制链接到浏览器打开：\n' + store_url)
+
+        store.clicked.connect(open_store)
+        layout.addWidget(store)
+        downloads = QLabel(f'<a style="color:#087D7C" href="{store_url}">{store_url}</a>'
+                           '　·　' + link('GitHub 下载 ↗', '/MoleculeStudio/releases/latest'))
+        downloads.setTextInteractionFlags(Qt.TextBrowserInteraction)
+        downloads.setOpenExternalLinks(True)
+        downloads.setAlignment(Qt.AlignCenter)
+        layout.addWidget(downloads)
         close = QPushButton('关闭')
         close.setDefault(True)
         close.clicked.connect(dialog.accept)
